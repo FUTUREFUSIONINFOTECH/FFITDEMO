@@ -1,0 +1,6 @@
+{
+  "name": "VaultGate",
+  "description": "Private client demo portal with time-limited 45-day access, per-client demo locking, protected preview watermarking, and client feedback tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

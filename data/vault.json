@@ -1,0 +1,264 @@
+{
+  "adminPasscodeHash": "4219110a7a7bc52843040edb1a125306:eb96dee34720a07f8a9a9db0f904258ee8182ae24e1cae1cfcaddfa495cc2275a7d3366ffce9411f75ca5afc95530cb7646d951b2414c8c108e09ca37b664f7a",
+  "demos": [
+    {
+      "id": "demo-builders",
+      "title": "Apex Builders & Realty Portal",
+      "category": "Builders & Real Estate",
+      "summary": "Interactive residential tower showcase with floor plan explorer, live EMI & unit cost estimator, and site-visit booking preview.",
+      "thumbnailUrl": "/src/assets/images/demo_builders_architecture_1796610153541.jpg",
+      "techStack": [
+        "React 19",
+        "TypeScript",
+        "Interactive Cost Estimator"
+      ],
+      "previewMode": "builtin",
+      "builtinTemplateId": "builders",
+      "sourceUrl": "https://github.com/internal-company-private/apex-builders-portal",
+      "active": true,
+      "updatedAt": 1796443882812,
+      "viewCount": 20
+    },
+    {
+      "id": "demo-healthcare",
+      "title": "Aura Medical Clinic Suite",
+      "category": "Healthcare & Clinics",
+      "summary": "Private multi-specialty clinic portal with specialist directory, department schedules, and slot reservation preview.",
+      "thumbnailUrl": "/src/assets/images/demo_healthcare_clinic_1796610153434.jpg",
+      "techStack": [
+        "React 19",
+        "Appointment Engine",
+        "Patient Intake"
+      ],
+      "previewMode": "builtin",
+      "builtinTemplateId": "healthcare",
+      "sourceUrl": "https://github.com/internal-company-private/aura-clinic-suite",
+      "active": true,
+      "updatedAt": 1796184682812,
+      "viewCount": 9
+    },
+    {
+      "id": "demo-ecommerce",
+      "title": "Aethel Atelier Storefront",
+      "category": "E-Commerce & Retail",
+      "summary": "Editorial fashion & boutique commerce experience with collection filtering, fabric specification drawer, and cart preview.",
+      "thumbnailUrl": "/src/assets/images/demo_ecommerce_atelier_1796610154885.jpg",
+      "techStack": [
+        "React 19",
+        "Catalog Filter",
+        "Cart Drawer"
+      ],
+      "previewMode": "builtin",
+      "builtinTemplateId": "ecommerce",
+      "sourceUrl": "https://github.com/internal-company-private/aethel-atelier-store",
+      "active": true,
+      "updatedAt": 1796011882812,
+      "viewCount": 11
+    },
+    {
+      "id": "demo-automotive",
+      "title": "Veloce EV Showroom",
+      "category": "Automotive & Mobility",
+      "summary": "Electric grand tourer configurator with trim comparison, range telemetry, and showroom test-drive request workflow.",
+      "thumbnailUrl": "/src/assets/images/demo_automotive_showroom_1796610154507.jpg",
+      "techStack": [
+        "React 19",
+        "Trim Configurator",
+        "Spec Matrix"
+      ],
+      "previewMode": "builtin",
+      "builtinTemplateId": "automotive",
+      "sourceUrl": "https://github.com/internal-company-private/veloce-ev-showroom",
+      "active": true,
+      "updatedAt": 1795839082812,
+      "viewCount": 6
+    }
+  ],
+  "clients": [
+    {
+      "id": "cli-1",
+      "userId": "BLD-101",
+      "companyName": "Sri Murugan Builders",
+      "contactName": "Karthik Sundaram",
+      "phone": "9876543210",
+      "passwordHash": "daa0f1e24f6082b2923e46fd3ec9bc15:991614e30445e7a5843a198fa7c67291f73f556657017bd1149f534bd35dd0ad3e96b00f9817c46793a390913e2f0a6fd185b5050487fb897a55ea898222c0bc",
+      "assignedDemoIds": [
+        "demo-builders"
+      ],
+      "createdAt": 1796530282812,
+      "expiresAt": 1796962282812,
+      "expiryDays": 5,
+      "active": true,
+      "lastLoginAt": 1796639063671,
+      "lastViewedAt": 1796639151150,
+      "viewCount": 11,
+      "maxSeats": 3,
+      "approvedSeats": [
+        {
+          "id": "seat-cli-1-primary",
+          "name": "Karthik Sundaram (Primary)",
+          "phone": "9876543210",
+          "role": "primary",
+          "approvedAt": 1796530282812,
+          "lastLoginAt": 1796639063671,
+          "activeSessionId": "e0adecef-fc1"
+        }
+      ]
+    },
+    {
+      "id": "cli-2",
+      "userId": "MED-204",
+      "companyName": "MedCare Specialty Group",
+      "contactName": "Dr. Priya Raman",
+      "phone": "9123456780",
+      "passwordHash": "957036af771344518797837e0c2b0ad5:9ca2d8d4b10438cdecf839740e82a09a97e198f0fbbc25c0e55ce7b3d740cb5426863436480bcb7167d04a76fc47b5529970a191578a1c4917716bd3f5c2e112",
+      "assignedDemoIds": [
+        "demo-healthcare",
+        "demo-ecommerce"
+      ],
+      "createdAt": 1795147882812,
+      "expiresAt": 1795579882812,
+      "expiryDays": 5,
+      "active": true,
+      "lastLoginAt": 1796443882812,
+      "lastViewedAt": 1796443882812,
+      "viewCount": 3,
+      "maxSeats": 3,
+      "approvedSeats": [
+        {
+          "id": "seat-cli-2-primary",
+          "name": "Dr. Priya Raman (Primary)",
+          "phone": "9123456780",
+          "role": "primary",
+          "approvedAt": 1795147882812,
+          "lastLoginAt": 1796443882812,
+          "activeSessionId": null
+        }
+      ]
+    },
+    {
+      "id": "cli-3",
+      "userId": "EXP-099",
+      "companyName": "Horizon Motors (Expired)",
+      "contactName": "Vikram Nair",
+      "phone": "9000011111",
+      "passwordHash": "a1eef1891c477bf02e2f8045d0534d0f:2f8172d0e7ecae55550e55b9dd32eb320ff805d8d6b9fa40cbd220cad904d17a2b2f2224218098092db5eff764cb25a8df81f0aa1d921008c602cc5389102dcc",
+      "assignedDemoIds": [
+        "demo-automotive"
+      ],
+      "createdAt": 1792555882812,
+      "expiresAt": 1796443882812,
+      "expiryDays": 45,
+      "active": true,
+      "lastLoginAt": 1796184682812,
+      "lastViewedAt": 1796184682812,
+      "viewCount": 2,
+      "maxSeats": 3,
+      "approvedSeats": [
+        {
+          "id": "seat-cli-3-primary",
+          "name": "Vikram Nair (Primary)",
+          "phone": "9000011111",
+          "role": "primary",
+          "approvedAt": 1792555882812,
+          "lastLoginAt": 1796184682812,
+          "activeSessionId": null
+        }
+      ]
+    }
+  ],
+  "accessRequests": [
+    {
+      "id": "req-1",
+      "clientId": "cli-1",
+      "userId": "BLD-101",
+      "companyName": "Sri Murugan Builders",
+      "requesterName": "Anitha Krishnan (Architect)",
+      "phone": "9840098400",
+      "status": "pending",
+      "createdAt": 1796618206778,
+      "updatedAt": 1796618206778
+    }
+  ],
+  "feedback": [
+    {
+      "id": "fb-1",
+      "demoId": "demo-builders",
+      "demoTitle": "Apex Builders & Realty Portal",
+      "clientId": "cli-1",
+      "clientName": "Sri Murugan Builders",
+      "userId": "BLD-101",
+      "type": "correction",
+      "section": "Floor Plans & Cost Estimator",
+      "priority": "high",
+      "message": "Please show GST and Registration charges separately in the 3 BHK cost breakdown table.",
+      "status": "in_progress",
+      "adminReply": "Updated the estimator logic in our staging branch—rolling into preview shortly.",
+      "createdAt": 1796573482812,
+      "updatedAt": 1796595082812
+    },
+    {
+      "id": "fb-2",
+      "demoId": "demo-builders",
+      "demoTitle": "Apex Builders & Realty Portal",
+      "clientId": "cli-1",
+      "clientName": "Sri Murugan Builders",
+      "userId": "BLD-101",
+      "type": "requirement",
+      "section": "Site Visit Booking",
+      "priority": "normal",
+      "message": "Need WhatsApp confirmation trigger after a customer picks a weekend site visit slot.",
+      "status": "pending",
+      "adminReply": "",
+      "createdAt": 1796605882812,
+      "updatedAt": 1796605882812
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "aud-6c8ea226",
+      "timestamp": 1796639151150,
+      "clientId": "cli-1",
+      "companyName": "Sri Murugan Builders",
+      "userId": "BLD-101",
+      "actorLabel": "Karthik Sundaram (Primary) (******3210)",
+      "event": "Opened protected demo: Apex Builders & Realty Portal"
+    },
+    {
+      "id": "aud-9cdd2416",
+      "timestamp": 1796639063672,
+      "clientId": "cli-1",
+      "companyName": "Sri Murugan Builders",
+      "userId": "BLD-101",
+      "actorLabel": "Karthik Sundaram (Primary) (******3210)",
+      "event": "Primary client signed in via User ID & Password"
+    },
+    {
+      "id": "aud-3b3aa137",
+      "timestamp": 1796620910552,
+      "clientId": "cli-1",
+      "companyName": "Sri Murugan Builders",
+      "userId": "BLD-101",
+      "actorLabel": "Karthik Sundaram (Primary) (******3210)",
+      "event": "Primary client signed in via User ID & Password"
+    },
+    {
+      "id": "aud-1",
+      "clientId": "cli-1",
+      "companyName": "Sri Murugan Builders",
+      "userId": "BLD-101",
+      "actorLabel": "Karthik Sundaram (Primary)",
+      "event": "Signed in via User ID & Password",
+      "timestamp": 1796610106778
+    },
+    {
+      "id": "aud-2",
+      "clientId": "cli-1",
+      "companyName": "Sri Murugan Builders",
+      "userId": "BLD-101",
+      "actorLabel": "Suresh Menon (Project Partner)",
+      "event": "Approved as Seat 2 of 3 by Super Admin",
+      "timestamp": 1796577706778
+    }
+  ]
+}
