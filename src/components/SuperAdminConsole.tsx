@@ -107,7 +107,7 @@ export function SuperAdminConsole({
   const [demoPreviewMode, setDemoPreviewMode] = useState<PreviewMode>('external');
   const [demoTemplateId, setDemoTemplateId] = useState<BuiltinTemplateId>('builders');
   const [demoSourceUrl, setDemoSourceUrl] = useState('');
-  const [demoTechStack, setDemoTechStack] = useState('React, TypeScript, Multi-Device Frame');
+  const [demoTechStack, setDemoTechStack] = useState('React, TypeScript, Protected Access');
   const [demoSummary, setDemoSummary] = useState('');
   const [creatingDemo, setCreatingDemo] = useState(false);
   const [demoFormError, setDemoFormError] = useState<string | null>(null);
@@ -1025,7 +1025,7 @@ export function SuperAdminConsole({
                     Push Project URL or Built-In Demo
                   </h2>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    Any staging or GitHub deployment URL pushed here renders inside the Desktop, Tablet, Mobile Web, and Mobile App frames while keeping the raw URL hidden.
+                    Store staging or GitHub deployment URLs securely on the server; only authorized clients within their 5-day window can access them.
                   </p>
                 </div>
 
@@ -1062,7 +1062,7 @@ export function SuperAdminConsole({
                       onChange={(e) => setDemoPreviewMode(e.target.value as PreviewMode)}
                       className="w-full text-sm border border-slate-300 rounded-xl px-3 py-2 bg-white focus:outline-none focus:border-blue-600"
                     >
-                      <option value="external">External URL (Renders in Multi-Device Frame)</option>
+                      <option value="external">External URL (Authorized Client Access)</option>
                       <option value="builtin">Built-In Interactive Template</option>
                     </select>
                   </div>
@@ -1305,7 +1305,7 @@ export function SuperAdminConsole({
                     <strong className="text-slate-900">Single-Device Session Lock:</strong> Logging in on a second device invalidates the prior session immediately.
                   </div>
                   <div className="py-2.5">
-                    <strong className="text-slate-900">Window-Blur Privacy Shield & Watermark:</strong> Preview blurs on tab-switch/focus loss and stamps traceable client identity across frames.
+                    <strong className="text-slate-900">Server-Side Access Control:</strong> Source URLs are withheld from the public catalog and only served to verified active seats.
                   </div>
                 </div>
               </div>

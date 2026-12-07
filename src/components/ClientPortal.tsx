@@ -7,7 +7,6 @@ import {
   Lock,
   LogOut,
   MessageSquarePlus,
-  MonitorSmartphone,
   Send,
   ShieldCheck,
   Unlock,
@@ -25,7 +24,7 @@ import type {
 interface Props {
   client: ClientAccount | null;
   clientToken: string | null;
-  demos?: DemoCatalogItem[] | null;
+  demos: DemoCatalogItem[];
   loading: boolean;
   launchingId: string | null;
   onOpenAuth: () => void;
@@ -37,7 +36,7 @@ interface Props {
 export function ClientPortal({
   client,
   clientToken,
-  demos: demosProp,
+  demos,
   loading,
   launchingId,
   onOpenAuth,
@@ -45,8 +44,6 @@ export function ClientPortal({
   onLaunchDemo,
   onOpenAdmin,
 }: Props) {
-  // Always use an array, even if the parent sends undefined.
-  const demos = Array.isArray(demosProp) ? demosProp : [];
   const [lockedNotice, setLockedNotice] = useState<string | null>(null);
   const [categoryFilter, setCategoryFilter] = useState<string>('All');
   const [clientTab, setClientTab] = useState<'catalog' | 'requirements'>('catalog');
@@ -65,9 +62,6 @@ export function ClientPortal({
   const unlockedDemos = demos.filter((d) => d.unlocked);
   const unlockedCount = unlockedDemos.length;
   const lockedCount = demos.length - unlockedCount;
-  const approvedSeatCount = Array.isArray(client?.approvedSeats)
-    ? client.approvedSeats.length
-    : 0;
   const daysRemaining = client
     ? Math.max(0, Math.ceil((client.expiresAt - Date.now()) / (24 * 60 * 60 * 1000)))
     : 0;
@@ -81,12 +75,8 @@ export function ClientPortal({
     setLoadingFeedback(true);
     api
       .getClientFeedback(clientToken)
-      .then((res) => {
-        setMyFeedback(Array.isArray(res?.feedback) ? res.feedback : []);
-      })
-      .catch(() => {
-        setMyFeedback([]);
-      })
+      .then((res) => setMyFeedback(res.feedback))
+      .catch(() => {})
       .finally(() => setLoadingFeedback(false));
   }, [clientToken]);
 
@@ -197,9 +187,9 @@ export function ClientPortal({
                 <div className="py-2.5 flex items-start gap-3">
                   <span className="font-mono text-xs font-semibold text-blue-700 pt-0.5 tabular-nums">03</span>
                   <div>
-                    <div className="font-medium text-slate-900">Single-Device Session & Blur Shield</div>
+                    <div className="font-medium text-slate-900">Single-Device Session Lock</div>
                     <div className="text-xs text-slate-500 mt-0.5">
-                      1 active session per seat, tab-blur privacy curtain, and traceable client watermarks.
+                      Only 1 active device session allowed per seat, preventing shared credential leaks.
                     </div>
                   </div>
                 </div>
@@ -232,7 +222,7 @@ export function ClientPortal({
                 <span className="font-mono font-semibold tabular-nums text-white">{unlockedCount}</span> unlocked ·{' '}
                 <span className="font-mono font-semibold tabular-nums text-white">{lockedCount}</span> locked ·{' '}
                 <span className="font-mono font-semibold tabular-nums text-sky-300">
-                  {approvedSeatCount}/{client.maxSeats} approved viewers
+                  {client.approvedSeats.length}/{client.maxSeats} approved viewers
                 </span>
               </p>
             </div>
@@ -243,7 +233,7 @@ export function ClientPortal({
                   <Users className="w-3 h-3" /> Approved Seats
                 </div>
                 <div className="font-mono text-sm font-bold tabular-nums text-sky-400 mt-0.5">
-                  {approvedSeatCount} / {client.maxSeats} Max
+                  {client.approvedSeats.length} / {client.maxSeats} Max
                 </div>
               </div>
               <div className="border border-slate-800 rounded-xl px-4 py-2.5 bg-slate-900">
@@ -291,13 +281,6 @@ export function ClientPortal({
                 Corrections & Requirements ({myFeedback.length})
               </button>
             </div>
-
-            {clientTab === 'catalog' && (
-              <span className="text-xs text-slate-500 flex items-center gap-1.5">
-                <MonitorSmartphone className="w-3.5 h-3.5 text-slate-400" />
-                Full Desktop, Tablet, Mobile Web & Mobile App Frames
-              </span>
-            )}
           </div>
         </section>
       )}
@@ -312,7 +295,7 @@ export function ClientPortal({
               </h2>
               <p className="text-sm text-slate-600 mt-0.5">
                 {client
-                  ? 'Open your unlocked demo below to inspect across Desktop, Tablet, and Mobile frames.'
+                  ? 'Open your unlocked project demo below or submit feedback under Corrections & Requirements.'
                   : 'All company demos are shown below; sign in to unlock only the project assigned to you.'}
               </p>
             </div>
@@ -407,7 +390,7 @@ export function ClientPortal({
                         <h3 className="font-display text-lg font-bold text-slate-900">{demo.title}</h3>
                         <p className="text-sm text-slate-600 leading-relaxed">{demo.summary}</p>
                         <div className="text-xs text-slate-500 pt-1">
-                          {(Array.isArray(demo.techStack) ? demo.techStack : []).join(' · ')}
+                          {demo.techStack.join(' · ')}
                         </div>
                       </div>
                     </div>
@@ -421,9 +404,7 @@ export function ClientPortal({
                           className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-blue-700 hover:bg-blue-800 disabled:opacity-60 text-white text-sm font-medium transition-colors"
                         >
                           <span>
-                            {launchingId === demo.id
-                              ? 'Opening Protected Frame...'
-                              : 'Launch Multi-Device Demo'}
+                            {launchingId === demo.id ? 'Opening Demo...' : 'Open Project Demo'}
                           </span>
                           <ArrowUpRight className="w-4 h-4" />
                         </button>

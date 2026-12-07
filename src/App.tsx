@@ -1,8 +1,9 @@
 import {useCallback, useEffect, useState} from 'react';
+import {ArrowLeft} from 'lucide-react';
 import {api, ApiError} from './api';
 import {ClientAuthModal} from './components/ClientAuthModal';
 import {ClientPortal} from './components/ClientPortal';
-import {ProtectedDemoViewer} from './components/ProtectedDemoViewer';
+import {InteractiveDemoTemplates} from './components/InteractiveDemoTemplates';
 import {SuperAdminConsole} from './components/SuperAdminConsole';
 import type {ClientAccount, ClientSession, DemoCatalogItem, LaunchDemoResponse} from './types';
 
@@ -90,7 +91,7 @@ export default function App() {
         setExpiredNotice(err.message);
         setShowClientAuth(true);
       } else {
-        setLaunchError(err instanceof Error ? err.message : 'Unable to launch protected demo.');
+        setLaunchError(err instanceof Error ? err.message : 'Unable to open demo.');
       }
     } finally {
       setLaunchingId(null);
@@ -152,7 +153,10 @@ export default function App() {
               clientAccount ? (
                 <button
                   type="button"
-                  onClick={() => setPortalMode('admin')}
+                  onClick={() => {
+                    setPortalMode('admin');
+                    setActiveLaunch(null);
+                  }}
                   className="px-4 py-2 text-xs font-medium text-white bg-slate-900 rounded-xl hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
                 >
                   Super Admin
@@ -190,17 +194,64 @@ export default function App() {
         )}
 
         {portalMode === 'client' ? (
-          <ClientPortal
-            client={clientAccount}
-            clientToken={clientToken}
-            demos={demos}
-            loading={loadingCatalog}
-            launchingId={launchingId}
-            onOpenAuth={() => setShowClientAuth(true)}
-            onLogout={handleClientLogout}
-            onLaunchDemo={handleLaunchDemo}
-            onOpenAdmin={() => setPortalMode('admin')}
-          />
+          activeLaunch && clientAccount ? (
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setActiveLaunch(null)}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    Back to Catalog
+                  </button>
+                  <div>
+                    <h1 className="font-display font-bold text-lg text-slate-900">
+                      {activeLaunch.demo.title}
+                    </h1>
+                    <p className="text-xs text-slate-500">
+                      {activeLaunch.demo.category} · {clientAccount.companyName}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {activeLaunch.demo.previewMode === 'builtin' ? (
+                <InteractiveDemoTemplates
+                  templateId={activeLaunch.demo.builtinTemplateId || 'builders'}
+                  demoTitle={activeLaunch.demo.title}
+                  thumbnailUrl={activeLaunch.demo.thumbnailUrl}
+                />
+              ) : activeLaunch.externalUrl ? (
+                <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+                  <iframe
+                    src={activeLaunch.externalUrl}
+                    title={activeLaunch.demo.title}
+                    sandbox="allow-scripts allow-forms allow-same-origin"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-[760px] border-0"
+                  />
+                </div>
+              ) : (
+                <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center text-sm text-slate-600">
+                  Demo source is unavailable.
+                </div>
+              )}
+            </div>
+          ) : (
+            <ClientPortal
+              client={clientAccount}
+              clientToken={clientToken}
+              demos={demos}
+              loading={loadingCatalog}
+              launchingId={launchingId}
+              onOpenAuth={() => setShowClientAuth(true)}
+              onLogout={handleClientLogout}
+              onLaunchDemo={handleLaunchDemo}
+              onOpenAdmin={() => setPortalMode('admin')}
+            />
+          )
         ) : (
           <SuperAdminConsole
             adminToken={adminToken}
@@ -214,18 +265,24 @@ export default function App() {
       {/* Quiet Footer */}
       <footer className="border-t border-slate-200 bg-white mt-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
-          <span>Future Fusions Infotech · Private Client Demo Vault</span>
+          <span>Future Fusions Infotech · Private Client Demo Portal</span>
           <div className="flex items-center gap-4">
             <button
               type="button"
-              onClick={() => setPortalMode('client')}
+              onClick={() => {
+                setPortalMode('client');
+                setActiveLaunch(null);
+              }}
               className="hover:text-slate-900"
             >
               Client Portal
             </button>
             <button
               type="button"
-              onClick={() => setPortalMode('admin')}
+              onClick={() => {
+                setPortalMode('admin');
+                setActiveLaunch(null);
+              }}
               className="hover:text-slate-900"
             >
               Super Admin
@@ -240,21 +297,6 @@ export default function App() {
           onSuccess={handleClientLoginSuccess}
           onClose={() => setShowClientAuth(false)}
           initialExpiredMessage={expiredNotice}
-        />
-      )}
-
-      {/* Protected Demo Viewer */}
-      {activeLaunch && clientToken && clientAccount && (
-        <ProtectedDemoViewer
-          token={clientToken}
-          client={clientAccount}
-          launchData={activeLaunch}
-          onClose={() => setActiveLaunch(null)}
-          onSessionExpired={(msg) => {
-            handleClientLogout();
-            setExpiredNotice(msg);
-            setShowClientAuth(true);
-          }}
         />
       )}
     </div>

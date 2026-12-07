@@ -1,5 +1,5 @@
 {
-  "adminPasscodeHash": "4219110a7a7bc52843040edb1a125306:eb96dee34720a07f8a9a9db0f904258ee8182ae24e1cae1cfcaddfa495cc2275a7d3366ffce9411f75ca5afc95530cb7646d951b2414c8c108e09ca37b664f7a",
+  "adminPasscodeHash": null,
   "demos": [
     {
       "id": "demo-builders",
@@ -17,7 +17,7 @@
       "sourceUrl": "https://github.com/internal-company-private/apex-builders-portal",
       "active": true,
       "updatedAt": 1796443882812,
-      "viewCount": 20
+      "viewCount": 19
     },
     {
       "id": "demo-healthcare",
@@ -89,9 +89,9 @@
       "expiresAt": 1796962282812,
       "expiryDays": 5,
       "active": true,
-      "lastLoginAt": 1796639063671,
-      "lastViewedAt": 1796639151150,
-      "viewCount": 11,
+      "lastLoginAt": 1796620910552,
+      "lastViewedAt": 1796620310870,
+      "viewCount": 10,
       "maxSeats": 3,
       "approvedSeats": [
         {
@@ -100,8 +100,8 @@
           "phone": "9876543210",
           "role": "primary",
           "approvedAt": 1796530282812,
-          "lastLoginAt": 1796639063671,
-          "activeSessionId": "e0adecef-fc1"
+          "lastLoginAt": 1796620910552,
+          "activeSessionId": "e9ff9cf5-887"
         }
       ]
     },
@@ -215,24 +215,6 @@
     }
   ],
   "auditLogs": [
-    {
-      "id": "aud-6c8ea226",
-      "timestamp": 1796639151150,
-      "clientId": "cli-1",
-      "companyName": "Sri Murugan Builders",
-      "userId": "BLD-101",
-      "actorLabel": "Karthik Sundaram (Primary) (******3210)",
-      "event": "Opened protected demo: Apex Builders & Realty Portal"
-    },
-    {
-      "id": "aud-9cdd2416",
-      "timestamp": 1796639063672,
-      "clientId": "cli-1",
-      "companyName": "Sri Murugan Builders",
-      "userId": "BLD-101",
-      "actorLabel": "Karthik Sundaram (Primary) (******3210)",
-      "event": "Primary client signed in via User ID & Password"
-    },
     {
       "id": "aud-3b3aa137",
       "timestamp": 1796620910552,
