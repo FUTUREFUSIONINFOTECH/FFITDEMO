@@ -10,6 +10,12 @@ export type PreviewMode = 'builtin' | 'external';
 
 export type BuiltinTemplateId = 'builders' | 'healthcare' | 'ecommerce' | 'automotive';
 
+export type DeviceViewport =
+  | 'desktop'
+  | 'tablet'
+  | 'mobile'
+  | 'mobile_app';
+
 export type SeatRole = 'primary' | 'reviewer';
 
 export interface ApprovedSeat {
